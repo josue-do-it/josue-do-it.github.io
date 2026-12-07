@@ -18,9 +18,9 @@ latest_posts:
 ---
 
 <div class="hero-card">
-  <img class="hero-photo" src="{{ '/assets/img/Josue.jpeg' | relative_url }}" alt="Josué R. Edou">
+  <img class="hero-photo" src="{{ '/assets/img/Josue.jpeg' | relative_url }}" alt="Josue R. Edou">
   <div class="hero-text">
-    <h1 class="hero-name">Josué Romaric <span>Edou</span></h1>
+    <h1 class="hero-name">Josue Romaric <span>Edou</span></h1>
     <p class="hero-role"
        data-i18n
        data-en="AI Researcher & Engineer · Google DeepMind Scholar, African Institute for Mathematical Sciences (AIMS)"
@@ -59,9 +59,9 @@ latest_posts:
 <h2 data-i18n data-en="About" data-fr="À propos">About</h2>
 
 <p data-i18n
-   data-en="I am Josué Romaric Edou, from Benin, West Africa. I am a Google DeepMind Scholar, early in my research career in artificial intelligence, and I am looking for a PhD position. My research interests are computer vision, large language models and robotics, and machine learning with applications spanning visual perception and generative models."
-   data-fr="Je suis Josué Romaric Edou, originaire du Bénin, en Afrique de l'Ouest. Je suis boursier Google DeepMind, en début de carrière dans la recherche en intelligence artificielle, et je suis à la recherche d'un poste de doctorat. Mes intérêts de recherche portent sur la vision par ordinateur, les grands modèles de langage, la robotique et l'apprentissage automatique, avec des applications en perception visuelle et en modèles génératifs."
->I am Josué Romaric Edou, from Benin, West Africa. I am a Google DeepMind Scholar, early in my research career in artificial intelligence, and I am looking for a PhD position. My research interests are computer vision, large language models and robotics, and machine learning with applications spanning visual perception and generative models.</p>
+   data-en="I am Josue Romaric Edou, from Benin, West Africa. I am a Google DeepMind Scholar, early in my research career in artificial intelligence, and I am looking for a PhD position. My research interests are computer vision, large language models and robotics, and machine learning with applications spanning visual perception and generative models."
+   data-fr="Je suis Josue Romaric Edou, originaire du Bénin, en Afrique de l'Ouest. Je suis boursier Google DeepMind, en début de carrière dans la recherche en intelligence artificielle, et je suis à la recherche d'un poste de doctorat. Mes intérêts de recherche portent sur la vision par ordinateur, les grands modèles de langage, la robotique et l'apprentissage automatique, avec des applications en perception visuelle et en modèles génératifs."
+>I am Josue Romaric Edou, from Benin, West Africa. I am a Google DeepMind Scholar, early in my research career in artificial intelligence, and I am looking for a PhD position. My research interests are computer vision, large language models and robotics, and machine learning with applications spanning visual perception and generative models.</p>
 
 <p data-i18n
    data-en='I recently completed my MSc in Artificial Intelligence for Science at the African Institute for Mathematical Sciences (AIMS) in Cape Town, South Africa. My thesis focused on model-free, open-vocabulary 6D pose estimation. The idea is simple: we developed a pipeline that detects an object it has never seen before and estimates its 6D pose from a natural-language description. The object is first extracted from the human context using Llama&nbsp;3.2. The pipeline is used for robotic grasping. <a href="https://josue-do-it.github.io/lang6d-pose-yoloe/" class="inline-link">Thesis&nbsp;→</a>'

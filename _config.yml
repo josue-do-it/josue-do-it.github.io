@@ -3,7 +3,7 @@
 # -----------------------------------------------------------------------------
 
 title: blank # the website title (if blank, full name will be used instead)
-first_name: Josué
+first_name: Josue
 middle_name: Romaric
 last_name: Edou
 contact_note: >
@@ -343,8 +343,8 @@ display_categories: ["conferences", "stories", "talks", "research"] # these cate
 # -----------------------------------------------------------------------------
 
 scholar:
-  last_name: [Einstein]
-  first_name: [Albert, A.]
+  last_name: [Edou]
+  first_name: [Josue Romaric, Josue, J. R., J.]
 
   style: apa
   locale: en

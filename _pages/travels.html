@@ -1,0 +1,89 @@
+---
+layout: page
+permalink: /travels/
+title: Travels
+description:
+nav: true
+nav_order: 5
+---
+
+{%- comment -%}
+  Content comes from _data/travels.yml. Photos are picked up automatically
+  from assets/img/travels/<slug>/ (jpg, jpeg, png, webp).
+{%- endcomment -%}
+
+{% assign stops = site.data.travels %}
+
+<p class="page-intro reveal" data-i18n
+   data-en="Research took me out of Benin. Here are the places, the people and the moments along the way."
+   data-fr="La recherche m'a fait sortir du Bénin. Voici les lieux, les gens et les moments du parcours."
+>Research took me out of Benin. Here are the places, the people and the moments along the way.</p>
+
+<div class="journey-route" aria-hidden="true">
+  <svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 5 C 20 -2, 30 12, 50 5 S 80 -2, 98 5"/></svg>
+  <div class="journey-stops">
+    {% for s in stops %}
+      <a class="journey-stop" href="#{{ s.slug }}" style="--i: {{ forloop.index0 }}">
+        <span class="journey-flag-wrap"><span class="journey-flag"><img src="{{ "/assets/img/flags/" | append: s.flag | append: ".svg" | relative_url }}" alt=""></span></span>
+        <span class="journey-name" data-i18n data-en="{{ s.country }}" data-fr="{{ s.country_fr | default: s.country }}">{{ s.country }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</div>
+
+{% for s in stops %}
+  {% assign dir = "/assets/img/travels/" | append: s.slug | append: "/" %}
+  {% assign pics = "" | split: "" %}
+  {% for f in site.static_files %}
+    {% if f.path contains dir %}
+      {% assign ext = f.extname | downcase %}
+      {% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" %}
+        {% assign pics = pics | push: f.path %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+  {% assign pics = pics | sort %}
+
+  <section class="travel reveal" id="{{ s.slug }}">
+    <div class="travel-head">
+      <img class="travel-flag" src="{{ "/assets/img/flags/" | append: s.flag | append: ".svg" | relative_url }}" alt="">
+      <div>
+        <h2 data-i18n data-en="{{ s.country }}" data-fr="{{ s.country_fr | default: s.country }}">{{ s.country }}</h2>
+        <span class="travel-meta">
+          <span data-i18n data-en="{{ s.when }}" data-fr="{{ s.when_fr | default: s.when }}">{{ s.when }}</span> · {{ s.place }}{% if s.online %} <span class="online-note" data-i18n data-en="(Online)" data-fr="(En ligne)">(Online)</span>{% endif %}
+        </span>
+      </div>
+    </div>
+    <p class="travel-text" data-i18n data-en="{{ s.text | escape }}" data-fr="{{ s.text_fr | default: s.text | escape }}">{{ s.text }}</p>
+    {% if s.link %}
+      <a class="inline-link" href="{{ s.link | relative_url }}" data-i18n data-en="Read the story →" data-fr="Lire le récit →">Read the story →</a>
+    {% endif %}
+
+    {% if pics.size > 0 %}
+      <div class="travel-photos" data-lb-group="{{ s.slug }}">
+        {% for p in pics %}
+          {% assign fname = p | split: "/" | last %}
+          {% assign cap = s.captions[fname] %}
+          <a class="travel-photo" href="{{ p | relative_url }}" data-lb data-caption="{{ cap | escape }}" style="--d: {{ forloop.index0 }}">
+            <img src="{{ p | relative_url }}" alt="{{ cap | default: s.country | escape }}" loading="lazy">
+          </a>
+        {% endfor %}
+      </div>
+    {% elsif s.online %}
+    {% else %}
+      <div class="travel-empty">
+        <i class="fa-regular fa-images"></i>
+        <span data-i18n data-en="Photos coming soon" data-fr="Photos bientôt">Photos coming soon</span>
+      </div>
+    {% endif %}
+  </section>
+{% endfor %}
+
+<div class="lb" id="lb" hidden>
+  <button type="button" class="lb-close" aria-label="Close">&times;</button>
+  <button type="button" class="lb-nav lb-prev" aria-label="Previous">&#8249;</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lb-nav lb-next" aria-label="Next">&#8250;</button>
+</div>
+
+<script src="{{ '/assets/js/lang.js' | relative_url }}"></script>

@@ -1,0 +1,47 @@
+# Travels page (/travels/).
+# One entry per country, in the order of the journey.
+# flag: two-letter country code, matching assets/img/flags/<code>.svg (from flagcdn.com)
+# Photos: drop images in assets/img/travels/<slug>/ — they appear automatically.
+# Optional: add `captions:` with file name -> caption.
+
+- slug: benin
+  flag: bj
+  country: Benin
+  country_fr: Bénin
+  place: Cotonou · Abomey-Calavi
+  when: Home
+  when_fr: Chez moi
+  text: "Where it all started. I studied mathematical engineering at ENSGMM, built a smart greenhouse with GTI, worked as an AI engineer, and came back to run the IndabaX Benin workshop on Fon."
+  text_fr: "Là où tout a commencé. J'ai étudié le génie mathématique à l'ENSGMM, construit une serre intelligente avec GTI, travaillé comme ingénieur IA, et je suis revenu animer l'atelier IndabaX Bénin sur le fon."
+
+- slug: south-africa
+  flag: za
+  country: South Africa
+  country_fr: Afrique du Sud
+  place: Cape Town · AIMS
+  when: Sep 2025 – Jul 2026
+  when_fr: Sept. 2025 – Juil. 2026
+  text: "One year at AIMS in Cape Town for my MSc in AI for Science, as a Google DeepMind Scholar. Long days of courses, a research thesis on 6D pose, and people from all over Africa."
+  text_fr: "Un an à l'AIMS au Cap pour mon MSc en IA pour les Sciences, comme boursier Google DeepMind. De longues journées de cours, une thèse sur la pose 6D, et des gens de toute l'Afrique."
+
+- slug: nigeria
+  flag: ng
+  country: Nigeria
+  country_fr: Nigeria
+  place: Deep Learning Indaba 2026
+  when: Aug 2026
+  when_fr: Août 2026
+  text: "The Deep Learning Indaba: my poster on 6D pose, a role as juror, workshops, and a week with the African ML community."
+  text_fr: "Le Deep Learning Indaba : mon poster sur la pose 6D, un rôle de juré, des ateliers, et une semaine avec la communauté africaine du ML."
+  link: /blog/2026/deep-learning-indaba-nigeria/
+
+- slug: australia
+  flag: au
+  country: Australia
+  country_fr: Australie
+  place: Sydney · NeurIPS 2026
+  online: true
+  when: Dec 2026
+  when_fr: Déc. 2026
+  text: "NeurIPS 2026, with two papers at the Embodied Spatial Reasoning Workshop. I follow it online."
+  text_fr: "NeurIPS 2026, avec deux articles à l'atelier Embodied Spatial Reasoning. Je le suis en ligne."

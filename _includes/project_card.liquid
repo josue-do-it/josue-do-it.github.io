@@ -1,0 +1,22 @@
+{%- comment -%}
+  One project card. Expects `project` (an item of site.projects).
+{%- endcomment -%}
+<a class="pcard reveal" href="{{ project.url | relative_url }}">
+  <div class="pcard-media{% unless project.img %} is-empty{% endunless %}">
+    {%- if project.img -%}
+      <img src="{{ project.img | relative_url }}" alt="{{ project.title | escape }}" loading="lazy">
+    {%- else -%}
+      <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+    {%- endif -%}
+    <span class="pcard-year">{{ project.year }}</span>
+  </div>
+  <div class="pcard-body">
+    <span class="pcard-place" data-i18n data-en="{{ project.place | escape }}" data-fr="{{ project.place_fr | default: project.place | escape }}">{{ project.place }}</span>
+    <h3 class="pcard-title" data-i18n data-en="{{ project.title | escape }}" data-fr="{{ project.title_fr | default: project.title | escape }}">{{ project.title }}</h3>
+    <p class="pcard-desc" data-i18n data-en="{{ project.description | escape }}" data-fr="{{ project.description_fr | default: project.description | escape }}">{{ project.description }}</p>
+    <ul class="pcard-tags">
+      {%- for t in project.tags -%}<li>{{ t }}</li>{%- endfor -%}
+    </ul>
+    <span class="pcard-more" data-i18n data-en="Read the project →" data-fr="Voir le projet →">Read the project →</span>
+  </div>
+</a>

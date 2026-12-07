@@ -43,6 +43,20 @@ nav_order: 1
     <div class="blog-grid">
       {% for post in site.posts %}
         {% assign cover = post.cover | default: post.thumbnail %}
+        {% assign n_photos = 0 %}
+        {% if post.photos %}
+          {% assign photo_dir = "/assets/img/blog/" | append: post.photos | append: "/" %}
+          {% assign first_photo = nil %}
+          {% for f in site.static_files %}
+            {% if f.path contains photo_dir %}
+              {% assign ext = f.extname | downcase %}
+              {% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".gif" %}
+                {% if f.basename == "cover" %}{% unless cover %}{% assign cover = f.path %}{% endunless %}{% else %}{% assign n_photos = n_photos | plus: 1 %}{% unless first_photo %}{% assign first_photo = f.path %}{% endunless %}{% endif %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          {% unless cover %}{% assign cover = first_photo %}{% endunless %}
+        {% endif %}
         {% assign main_cat = post.categories | first %}
         {% if post.redirect contains '://' %}
           {% assign href = post.redirect %}
@@ -59,6 +73,8 @@ nav_order: 1
             {% if main_cat %}<span class="blog-card-badge">{{ main_cat }}</span>{% endif %}
             {% if post.gallery and post.gallery.size > 0 %}
               <span class="blog-card-photos"><i class="fa-regular fa-images"></i> {{ post.gallery.size }}</span>
+            {% elsif n_photos > 0 %}
+              <span class="blog-card-photos"><i class="fa-regular fa-images"></i> {{ n_photos }}</span>
             {% endif %}
           </div>
           <div class="blog-card-body">

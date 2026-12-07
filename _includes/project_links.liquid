@@ -1,0 +1,19 @@
+{%- comment -%}
+  Renders page.links (from a project's front matter) as pill buttons.
+  A link without url is shown as a plain badge (e.g. a talk with no public page).
+{%- endcomment -%}
+{%- if page.links -%}
+<div class="project-links reveal">
+  {%- for l in page.links -%}
+    {%- if l.url and l.url != '' -%}
+      {%- if l.url contains '://' -%}{%- assign href = l.url -%}{%- else -%}{%- assign href = l.url | relative_url -%}{%- endif -%}
+      <a class="hero-btn{% if forloop.first %} primary{% endif %}" href="{{ href }}"{% if l.url contains '://' %} target="_blank" rel="noopener"{% endif %}>
+        <i class="{{ l.icon }}"></i> <span data-i18n data-en="{{ l.label | escape }}" data-fr="{{ l.label_fr | default: l.label | escape }}">{{ l.label }}</span>
+      </a>
+    {%- else -%}
+      <span class="hero-btn is-static"><i class="{{ l.icon }}"></i> <span data-i18n data-en="{{ l.label | escape }}" data-fr="{{ l.label_fr | default: l.label | escape }}">{{ l.label }}</span></span>
+    {%- endif -%}
+  {%- endfor -%}
+  <a class="hero-btn" href="{{ '/projects/' | relative_url }}"><i class="fa-solid fa-arrow-left"></i> <span data-i18n data-en="All projects" data-fr="Tous les projets">All projects</span></a>
+</div>
+{%- endif -%}

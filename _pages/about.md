@@ -41,6 +41,21 @@ latest_posts:
   </div>
 </div>
 
+<div class="stats-strip">
+  <a class="stat reveal" href="{{ '/publications/' | relative_url }}">
+    <span class="stat-num" data-count="5">5</span>
+    <span class="stat-label" data-i18n data-en="publications" data-fr="publications">publications</span>
+  </a>
+  <a class="stat reveal" href="{{ '/publications/' | relative_url }}">
+    <span class="stat-num" data-count="2">2</span>
+    <span class="stat-label" data-i18n data-en="NeurIPS 2026 workshop papers" data-fr="articles en atelier NeurIPS 2026">NeurIPS 2026 workshop papers</span>
+  </a>
+  <a class="stat reveal" href="#news">
+    <span class="stat-num" data-count="3">3</span>
+    <span class="stat-label" data-i18n data-en="talks &amp; posters" data-fr="interventions &amp; posters">talks &amp; posters</span>
+  </a>
+</div>
+
 <h2 data-i18n data-en="About" data-fr="À propos">About</h2>
 
 <p data-i18n
@@ -58,7 +73,7 @@ latest_posts:
    data-fr="Avant mon MSc, j'ai obtenu un diplôme d'ingénieur en Génie Mathématique et Modélisation au Bénin, ce qui m'a doté de solides bases mathématiques et d'une expérience pratique avec PyTorch, TensorFlow et le calcul scientifique. Avant de débuter ma carrière de chercheur, j'ai travaillé comme Ingénieur IA au Bénin. Je suis ouvert aux opportunités de recherche !"
 >Before my MSc, I earned an engineer's degree in Mathematical Engineering and Modelling in Benin, which gave me a strong mathematical foundation and practical experience with PyTorch, TensorFlow and scientific computing. Before starting my research career, I worked as an AI Engineer in Benin. I am open to research opportunities!</p>
 
-<div class="research-interests">
+<div class="research-interests reveal">
   <h2 data-i18n data-en="Research Interests" data-fr="Intérêts de Recherche">Research Interests</h2>
   <ul class="interests-list">
     <li data-i18n data-en="Computer Vision &amp; 3D Vision" data-fr="Vision par Ordinateur &amp; Vision 3D">Computer Vision &amp; 3D Vision</li>
@@ -70,9 +85,23 @@ latest_posts:
   </ul>
 </div>
 
-<div class="news-section">
+<div class="news-section reveal" id="news">
   <h2 data-i18n data-en="Recent News" data-fr="Actualités Récentes">Recent News</h2>
   <ul class="news-list">
+    <li>
+      <span class="news-date">Dec 2026</span>
+      <span data-i18n
+            data-en="Attending the NeurIPS conference, Sydney 2026."
+            data-fr="Participation à la conférence NeurIPS, Sydney 2026."
+      >Attending the NeurIPS conference, Sydney 2026.</span>
+    </li>
+    <li>
+      <span class="news-date">Nov 2026</span>
+      <span data-i18n
+            data-en="Working as a digital platform auditor, Green Tech Innovation (GTI)."
+            data-fr="Auditeur de plateformes numériques, Green Tech Innovation (GTI)."
+      >Working as a digital platform auditor, Green Tech Innovation (GTI).</span>
+    </li>
     <li>
       <span class="news-date">Oct 2026</span>
       <span data-i18n

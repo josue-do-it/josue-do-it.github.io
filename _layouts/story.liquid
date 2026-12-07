@@ -9,9 +9,35 @@ layout: post
   - optional links (front matter: links)
 {%- endcomment -%}
 
-{% if page.cover %}
+{%- comment -%}
+  Auto photos: set `photos: <folder>` in the front matter and drop images into
+  assets/img/blog/<folder>/. Every image there is shown in the gallery; a file
+  named cover.* (or the first image) becomes the cover.
+{%- endcomment -%}
+{% assign auto_photos = "" | split: "" %}
+{% assign auto_cover = nil %}
+{% if page.photos %}
+  {% assign photo_dir = "/assets/img/blog/" | append: page.photos | append: "/" %}
+  {% for f in site.static_files %}
+    {% if f.path contains photo_dir %}
+      {% assign ext = f.extname | downcase %}
+      {% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".gif" %}
+        {% if f.basename == "cover" %}
+          {% assign auto_cover = f.path %}
+        {% else %}
+          {% assign auto_photos = auto_photos | push: f.path %}
+        {% endif %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+  {% assign auto_photos = auto_photos | sort %}
+  {% unless auto_cover %}{% assign auto_cover = auto_photos | first %}{% endunless %}
+{% endif %}
+{% assign story_cover = page.cover | default: auto_cover %}
+
+{% if story_cover %}
   <figure class="story-cover">
-    <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_caption | default: page.title | escape }}">
+    <img src="{{ story_cover | relative_url }}" alt="{{ page.cover_caption | default: page.title | escape }}">
     {% if page.cover_caption %}<figcaption>{{ page.cover_caption }}</figcaption>{% endif %}
   </figure>
 {% endif %}
@@ -37,6 +63,17 @@ layout: post
           <img src="{{ src | relative_url }}" alt="{{ photo.caption | default: page.title | escape }}" loading="lazy">
         </a>
         {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+      </figure>
+    {% endfor %}
+  </div>
+{% elsif auto_photos.size > 0 %}
+  <h2 class="story-gallery-title">Photos</h2>
+  <div class="story-gallery">
+    {% for src in auto_photos %}
+      <figure>
+        <a href="{{ src | relative_url }}" class="story-photo" data-caption="">
+          <img src="{{ src | relative_url }}" alt="{{ page.title | escape }}" loading="lazy">
+        </a>
       </figure>
     {% endfor %}
   </div>

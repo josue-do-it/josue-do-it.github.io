@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Robot arm with safety shield">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecfdf5"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient></defs>
+  <rect width="240" height="180" rx="16" fill="url(#g)"/>
+  <rect x="30" y="140" width="70" height="14" rx="4" fill="#334155"/>
+  <g stroke="#475569" stroke-width="14" stroke-linecap="round" fill="none">
+    <path d="M65 140 L55 95 L100 60"/>
+  </g>
+  <circle cx="65" cy="140" r="9" fill="#0ea5e9"/><circle cx="55" cy="95" r="9" fill="#0ea5e9"/><circle cx="100" cy="60" r="9" fill="#0ea5e9"/>
+  <path d="M104 60 l18 -8 M104 60 l18 10" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+  <path d="M175 40 l38 14 v30 c0 26 -18 42 -38 50 c-20 -8 -38 -24 -38 -50 v-30 z" fill="#10b981" stroke="#047857" stroke-width="3"/>
+  <path d="M158 88 l12 12 l24 -26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 70 h-6" stroke="#047857" stroke-width="3" stroke-dasharray="3 4"/>
+</svg>

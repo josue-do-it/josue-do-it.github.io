@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="B-spline surface">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#faf5ff"/><stop offset="1" stop-color="#fce7f3"/></linearGradient></defs>
+  <rect width="240" height="180" rx="16" fill="url(#g)"/>
+  <g fill="none" stroke="#a855f7" stroke-width="2">
+    <path d="M30 120 C70 70 110 150 150 100 S200 70 215 90"/>
+    <path d="M40 135 C80 85 120 165 160 115 S205 85 220 105"/>
+    <path d="M20 105 C60 55 100 135 140 85 S190 55 210 75"/>
+    <path d="M15 90 C55 40 95 120 135 70 S185 40 205 60"/>
+    <path d="M15 90 L40 135 M55 66 L80 112 M95 95 L120 140 M135 70 L160 115 M175 52 L200 96 M205 60 L220 105"/>
+  </g>
+  <polyline points="20,40 70,20 120,60 170,25 222,45" fill="none" stroke="#db2777" stroke-width="2" stroke-dasharray="5 4"/>
+  <g fill="#fff" stroke="#db2777" stroke-width="3"><circle cx="20" cy="40" r="5"/><circle cx="70" cy="20" r="5"/><circle cx="120" cy="60" r="5"/><circle cx="170" cy="25" r="5"/><circle cx="222" cy="45" r="5"/></g>
+</svg>
